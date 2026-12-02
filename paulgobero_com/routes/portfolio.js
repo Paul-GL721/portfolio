@@ -11,6 +11,7 @@ const project_controller = require("../controllers/projectController");
 const login_controller = require("../controllers/loginController");
 const sitemap_controller = require("../controllers/sitemapController");
 const service_controller = require("../controllers/serviceController");
+const cv_controller = require("../controllers/cvController");
 
 // Restore a valid session, renew its 20-minute idle timeout, and expose the
 // authentication state to templates before handling portfolio routes.
@@ -72,6 +73,8 @@ router.post("/login", login_controller.login_post);
 
 //Return to the administrator dashboard with an existing session
 router.get("/admin", login_controller.verifyToken, login_controller.dashboard);
+router.post("/admin/cv", login_controller.verifyToken, cv_controller.upload);
+router.get("/cv", cv_controller.download);
 
 //Logout user
 router.get("/logout", login_controller.logout);

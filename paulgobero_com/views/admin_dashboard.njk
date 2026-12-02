@@ -18,6 +18,16 @@
             </div>
         </div>
     </section>
+    <section class="container py-4">
+        <h2>Current CV</h2>
+        <p>Upload a PDF (up to 5 MB) to make it available on your portfolio. A new upload replaces the current CV.</p>
+        {% if cvUploaded %}<p role="status">Your CV was uploaded successfully.</p>{% endif %}
+        <form action="/portfolio/admin/cv" method="post" enctype="multipart/form-data">
+            <label for="cv">PDF CV</label>
+            <input id="cv" name="cv" type="file" accept="application/pdf,.pdf" required>
+            <button class="btn btn-primary" type="submit">Upload CV</button>
+        </form>
+    </section>
     <section class="text-center" id="adminpages" style="background: #ffffff;;padding-bottom: 0px;padding-top: 60px;">
         <div class="row">
             <div class="col">
