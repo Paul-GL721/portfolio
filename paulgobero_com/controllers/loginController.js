@@ -40,6 +40,7 @@ exports.dashboard = async (req, res, next) => {
 		return res.render("admin_dashboard", {
 			Title: "Administrator Dashboard",
 			admin_data: admin,
+			cvUploaded: req.query.cv === "uploaded",
 			brand1: brand
 		});
 	} catch (error) {
