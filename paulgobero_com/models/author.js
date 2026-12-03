@@ -39,6 +39,7 @@ const AuthorSchema = new Schema({
 		github: { type: String, trim: true },
 		linkedin: { type: String, trim: true }
     },
+	cvKey: { type: String },
 	imageName: { type: String, required: true },
 	imageUrl: { type: String }
 }, { timestamps: true });
