@@ -107,6 +107,19 @@
   flex-wrap: wrap;
   gap: 0.85rem;
   margin-top: 2rem;
+  align-items: center;
+}
+
+.hero-contact-link {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.nav-cv {
+  white-space: nowrap;
+  margin: 0 0.75rem;
 }
 
 .portfolio-home .btn {
@@ -814,6 +827,11 @@
 }
 
 @media (max-width: 767.98px) {
+  .nav-cv {
+    display: block;
+    margin: 0.5rem 0;
+  }
+
   .case-study-modal-hero,
   .case-study-modal-layout {
     padding-left: 1.25rem;
