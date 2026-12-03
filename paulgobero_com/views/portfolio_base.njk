@@ -111,6 +111,9 @@
                                     <li class="nav-item"><a class="nav-link" href="{{ navbarurl.contact | default('/portfolio/#contact_section', true) }}">Contact</a></li>
                                     <li class="nav-item"><a class="nav-link" href="{{ navbarurl.blog | default('https://blog.paulgobero.com', true) }}">Blog</a></li>
                                 </ul>
+                                {% if index_data.author.cvKey or brand1.cvKey %}
+                                    <a class="btn btn-outline-dark nav-cv" href="/portfolio/cv">Download CV (PDF)</a>
+                                {% endif %}
                                 {% block createOwnerbutton %}      {% endblock %}
                                 {% block loginbutton %}
                                     {% if isAuthenticated %}
