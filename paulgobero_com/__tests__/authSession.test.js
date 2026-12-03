@@ -168,6 +168,7 @@ describe('Authentication sessions', () => {
         jest.spyOn(controllerUtils, 'signedurl').mockResolvedValue('https://example.com/profile-image');
         const request = {
             originalUrl: '/portfolio/admin',
+            query: {},
             userinfo: { sub: admin._id, role: 'admin' }
         };
         const response = createResponse();
