@@ -1,5 +1,5 @@
 #1. From the nodejs base image
-FROM node:20-bullseye-slim
+FROM node:20-bookworm-slim
 
 #2. Create a work directory
 WORKDIR /nodeApp
@@ -15,7 +15,7 @@ COPY . ./
 
 #6. Install runtime utilities (netcat + curl)
 RUN apt-get -q update \
- && apt-get -qy install netcat curl \
+ && apt-get -qy install netcat-openbsd curl \
  && rm -rf /var/lib/apt/lists/*
 
 #7. Copy wait-for script and make it executable
