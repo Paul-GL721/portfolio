@@ -23,8 +23,8 @@ docker-compose -f "${COMPOSE_FILE}" up -d testmongodb
 echo "Running focused portfolio content tests"
 docker-compose -f "${COMPOSE_FILE}" run --rm testapp npm run test:portfolio-content
 
-echo "Running the full unit test suite"
+echo "Running unit tests (excluding integration suites that write to S3)"
 docker-compose -f "${COMPOSE_FILE}" run --rm testapp \
-    bash -c './wait-for testmongodb:27017 --timeout=60 -- npm run test:unit-inside-docker'
+    bash -c './wait-for testmongodb:27017 --timeout=60 -- npm run test:unit-inside-docker -- --testPathIgnorePatterns="/(authorController|projectController|skillController)\.test\.js$"'
 
 echo "All tests passed"
